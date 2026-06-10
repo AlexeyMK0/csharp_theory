@@ -69,6 +69,52 @@ Console.WriteLine((Object)str1 == (Object)interned); // True
 
 Размер ссылки зависит от ОС (на 32 битной 32 бита, на 64 -- 64)
 
+
+# In/out/ref
+
+### ref
+
+При пометке параматра метода, как ref, происходит передача по ссылке
+``` cs
+void Assign5(ref int input) { input = 5; }
+int a = 10;
+Assign5(a);
+Console.WriteLine(a); // 5
+```
+
+### in
+При пометки параметра метода, как in, происходит передача по ссылке и запрещается изменение переданной переменной
+``` cs
+void Assign5(in int input)
+{
+    input = 5; // ошибка компиляции, менять нельзя
+}
+```
+
+**НО** существует Защитное копирование
+
+```cs
+struct MegaStruct
+{
+    public int Value;
+
+    public void AssignValue(int value)
+    {
+        Value = value;
+    }
+}
+
+void Assign5(in MegaStruct megaStruct)
+{
+    // megaStruct.Value = 5; // ошибка компиляции
+    megaStruct.AssignValue(5) // ошибки нет, просто создастся копия
+}
+
+var ms = new MegaStruct{Value = 10};
+Assign5(in ms);
+Console.Out.WriteLine(ms.Value); // 10
+```
+
 # Фан факты
 
 ### Checked
